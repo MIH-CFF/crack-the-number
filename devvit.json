@@ -1,0 +1,44 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "crack-the-number",
+  "post": {
+    "dir": "dist/client",
+    "entrypoints": {
+      "default": {
+        "inline": true,
+        "entry": "splash.html"
+      },
+      "game": {
+        "entry": "game.html"
+      }
+    }
+  },
+  "server": {
+    "dir": "dist/server",
+    "entry": "index.cjs"
+  },
+"menu": {
+  "items": [
+    {
+      "label": "Create today's Number Hunt post",
+      "description": "Post the daily game now",
+      "location": "subreddit",
+      "forUserType": "moderator",
+      "endpoint": "/internal/menu/post-create"
+    }
+  ]
+},
+"scheduler": {
+  "tasks": {
+    "daily-post": {
+      "endpoint": "/internal/scheduler/daily-post",
+      "cron": "0 0 * * *"
+    }
+  }
+},
+
+  "scripts": {
+    "dev": "vite build --watch",
+    "build": "vite build"
+  }
+}
